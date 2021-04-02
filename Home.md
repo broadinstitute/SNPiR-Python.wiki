@@ -7,10 +7,10 @@ SNPiR-Python is a Python implementation of the original SNPiR code. SNPiR identi
 </p>
 
 ## Outline
-- [Intro](##Intro)
-- [Speed](##Speed)
-- [Modifications](##Modifications)
-- [Proof](##Proof)
+- [Intro](#Intro)
+- [Speed](#Speed)
+- [Modifications](#Modifications)
+- [Proof](#Proof)
 - [References](#References)
 
 ## Speed
