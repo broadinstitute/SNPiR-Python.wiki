@@ -38,7 +38,8 @@ The following are precision-recall plots of SNPiR and SNPiR-Python variant ident
 
 <img align="left" src="images/Precision_recall_method.pdf" width="400" />
 
-
+![](images/Precision_recall_method.pdf)
+![](https://github.com/broadinstitute/SNPiR-Python/wiki/images/Precision_recall_method.pdf)
 
 ## References 
 
