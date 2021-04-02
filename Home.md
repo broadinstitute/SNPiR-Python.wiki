@@ -11,7 +11,7 @@ SNPiR-Python is a Python implementation of the original SNPiR code. SNPiR identi
 - [Speed](##Speed)
 - [Modifications](##Modifications)
 - [Proof](##Proof)
-- [References](##References)
+- [References](#References)
 
 ## Speed
 <p align="justify">
