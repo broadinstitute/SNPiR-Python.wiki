@@ -28,14 +28,13 @@ The original SNPiR was written in Perl while this reimplementation is written in
 The following error and modifications were brought forth by VADiR, a tool that integrates SNPiR for variant identification.  The error occurs when removing mismatches that occur in the first 6 base pairs of a read (filter_mismatch_first6bp.pl) and BLAT realignment (BLAT_candidates.pl). During these steps SNPiR mishandles variant’s CIGAR string, resulting in a wrongful base position shift. This is important if hard-clipped reads are being used. A modification was also made in these steps to prevent searching through unnecessary base positions, thus increasing speed. An additional modification was made when filtering intronic candidates near splice junctions, here exons and genes are skipped if a given variant is not contained within them. A third modification was made during the VCF conversion step, variants with a read depth of 0 are removed to prevent division by zero.
 </p>
 
-<p align="justify">
-The following are precision-recall plots of SNPiR and SNPiR-Python variant identification on the gold standard NA12878 dataset from Genome in a Bottle consortium (Zook et al., 2014; Zook et al., 2019). These plots ensure that SNPiR-Python output does not differ from the original SNPiR. 
-</p>
 
 
 
 ## Proof
-Hi!
+<p align="justify">
+The following are precision-recall plots of SNPiR and SNPiR-Python variant identification on the gold standard NA12878 dataset from Genome in a Bottle consortium (Zook et al., 2014; Zook et al., 2019). These plots ensure that SNPiR-Python output does not differ from the original SNPiR. 
+</p>
 
 
 ## References 
