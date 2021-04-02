@@ -36,7 +36,7 @@ The following error and modifications were brought forth by VADiR, a tool that i
 The following are precision-recall plots of SNPiR and SNPiR-Python variant identification on the gold standard NA12878 dataset from Genome in a Bottle consortium (Zook et al., 2014; Zook et al., 2019). These plots ensure that SNPiR-Python output does not differ from the original SNPiR. 
 </p>
 
-<img align="center" src="https://github.com/broadinstitute/SNPiR-Python/wiki/images/Precision_recall_method.png" width="600" />
+<img src="https://github.com/broadinstitute/SNPiR-Python/wiki/images/Precision_recall_method.png" />
 
 
 
