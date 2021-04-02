@@ -39,6 +39,7 @@ The following are precision-recall plots of SNPiR and SNPiR-Python variant ident
 <img align="left" src="https://github.com/broadinstitute/SNPiR-Python/wiki/images/Precision_recall_method.pdf" width="400" />
 
 ![Plot](https://github.com/broadinstitute/SNPiR-Python/wiki/images/Precision_recall_method.pdf)
+[diagnostic visualizations and tables](https://github.com/broadinstitute/infercnv/wiki/Diagnostic-Plots)
 
 ## References 
 
