@@ -3,7 +3,7 @@
 ## Intro
 
 <p align="justify">
-SNPiR-Python is a Python implementation of the original SNPiR code. SNPiR identifies Genomic Variants (SNPs) in RNA-seq data with high accuracy using several hard filtering methods. The rationale behind reimplementing SNPiR into python is due to speed and modification. 
+SNPiR-Python is a Python implementation of the original SNPiR code. SNPiR identifies Genomic Variants (SNPs) in RNA-seq data with high accuracy using several hard filtering methods. The rationale behind reimplementing SNPiR into python is due to speed and necessary modifications. 
 </p>
 
 ## Outline
