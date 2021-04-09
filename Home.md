@@ -3,37 +3,47 @@
 ## Intro
 
 <p align="justify">
-SNPiR-Python is a Python implementation of the original SNPiR code. SNPiR identifies Genomic Variants (SNPs) in RNA-seq data with high accuracy using several hard filtering methods. The rationale behind reimplementing SNPiR into python is due to speed and necessary modifications. 
+SNPiR was implemented with several updates and modifications to improve on execution efficiency. Our reimplementation details are detailed below.
 </p>
 
 ## Outline
 - [Intro](#Intro)
-- [Speed](#Speed)
+- [Original SNPiR Overview](#Original SNPiR Overview)
 - [Modifications](#Modifications)
 - [Proof](#Proof)
 - [References](#References)
 
-## Speed
+## Original SNPiR Overview
 <p align="justify">
-To help speed up the analysis, PBLAT is used in substitution of BLAT. PBLAT is a parallelized method of BLAT, allowing it to run on multiple cpu threads. Additionally SNPiR’s filter_mismatch_first6bp.pl step was parallelized, using multiple threads to increase speed. 
+There are eight major steps performed during SNPiR’s variant identification. The first step is to identify variants using GATK3 UnifiedGenotyper. UnifiedGenotyper takes an aligned bam file and outputs the variants as a VCF file. The second step takes the VCF output from the first step and converts it into a dataframe. After conversion, variants with a quality score (Q) less than 20 are filtered as these are considered low quality.The third step removes variants if the position of the variant is within the first 6 base-pairs of a read. The fourth step uses Bedtools subtract to remove variants that are found in repetitive reads as defined by RepeatMasker annotations provided by UCSC Genome Browser. In the fifth step, the distance to the nearest splice junction is calculated for each variant. Variants that have a distance within 4 base-pairs are removed. The sixth step removes variants if there is a homopolymer run that is greater than or equal to 5 base-pairs. The seventh step verifies that variant supporting reads are uniquely mapped to the genome using BLAT. Each read’s best hit is required to overlap the variant site. Additionally, the second best hit must have a score < 95% of the best hit. If a read does not meet these requirements, it is removed. The eighth step uses Bedtools to remove RNA-editing variants that have been identified through high-throughput studies. 
 </p>
 
 ## Modifications
+
+### VADiR Influence
+
 <p align="justify">
-The original SNPiR method utilizes GATK3’s UnifiedGenotyper to identify variants in RNA-seq data. UnifiedGenotyper is now deprecated in favor of the updated GATK4 HaplotypeCaller method for variant identification. Currently SNPiR-Python does not run HaplotypeCaller, but instead takes a VCF file as input, allowing the user freedom to run their own HaplotypeCaller with the GATK best practice or SNPiR recommended parameters. 
-The original SNPiR was written in Perl while this reimplementation is written in Python. Perl is becoming less popular as each day passes, giving way to the more widely used Python language. It is subjective whether python is truly better than Perl, but it is more advantageous to utilize the more popular and widely used language Python. In conjunction with the Perl to Python translation, readability was also improved.
+The original SNPiR paper was published in 2013. Following SNPiR’s publication, the variant identification method VADiR that integrates 3 different variant callers, which includes SNPiR, was published in 2018. VADiR proposed several modifications to the original SNPiR code. These modifications are described below. 
 </p>
 
 <p align="justify">
-The following error and modifications were brought forth by VADiR, a tool that integrates SNPiR for variant identification.  The error occurs when removing mismatches that occur in the first 6 base pairs of a read (filter_mismatch_first6bp.pl) and BLAT realignment (BLAT_candidates.pl). During these steps SNPiR mishandles variant’s CIGAR string, resulting in a wrongful base position shift. This is important if hard-clipped reads are being used. A modification was also made in these steps to prevent searching through unnecessary base positions, thus increasing speed. An additional modification was made when filtering intronic candidates near splice junctions, here exons and genes are skipped if a given variant is not contained within them. A third modification was made during the VCF conversion step, variants with a read depth of 0 are removed to prevent division by zero.
+VADiR identified an error on the third and seventh steps of SNPiR. During these steps the CIGAR-string of variants with hard-clipped reads are mishandled, resulting in a wrongful base position shift. This is important if hard-clipped reads are being used. VADiR corrected this by not changing read positon when an “H” is encountered in the CIGAR-letters. An additional modification was made in the third and seventh steps that prevents searching through unnecessary base positions that come after the variant position of interest, thus limiting the number of iterations and increasing speed. Another modification is proposed in the fifth step while filtering intronic candidates near splice junctions, genes and exons are skipped if a given variant is not contained within them, again limiting iterations and improving speed. A third modification was made in step one during VCF conversion, variants with a read depth of 0 are removed to prevent division by zero errors.
 </p>
 
+### SNPiR-Python 
 
+<p align="justify">
+SNPiR-Python is a revised version of the original SNPiR code that incorporates VADiR’s proposed modifications along with additional modifications to improve efficiency. The following are the additionally proposed changes applied to SNPiR-Python.
+
+In the seventh step, BLAT is used for remapping reads that contain variants to ensure that these reads are uniquely mapped to the genome. To improve the speed of this process, BLAT was replaced with PBLAT. PBLAT is a parallelized method of BLAT, allowing it to run on multiple cpu threads. In the third step, the process in which variants found within the first 6 base pairs of reads are filtered out has been parallelized, allowing the use of multiple cpu threads to reduce processing time. 
+The original SNPiR method utilizes GATK3 UnifiedGenotyper to identify variants in RNA-seq data. UnifiedGenotyper is now deprecated in favor of the updated GATK4 HaplotypeCaller method for variant identification. SNPiR and SNPiR-Python can both take UnifiedGenotyper and HaplotypeCaller VCFs as inputs. For the CTAT-Mutations pipeline analysis, GATK4 HaplotypeCaller was used with SNPiR-Python. 
+
+</p>
 
 
 ## Proof
 <p align="justify">
-The following are precision-recall plots of SNPiR and SNPiR-Python variant identification on the gold standard NA12878 dataset from Genome in a Bottle consortium (Zook et al., 2014; Zook et al., 2019). These plots ensure that SNPiR-Python output does not differ from the original SNPiR. The SNPiR-Python and SNPiR lines are overlapping each other, signifying that they are the same. 
+The following is a precision-recall plot of SNPiR and our reimplementation (SNPiR-Python) variant identification on the gold standard NA12878 dataset from Genome in a Bottle consortium (Zook et al., 2014; Zook et al., 2019). This analysis was performed leveraging GATK3 UnifiedGenotyper and benchmarking variant predictions
 </p>
 
 <img src="https://github.com/broadinstitute/SNPiR-Python/wiki/images/Precision_recall_method.png" />
