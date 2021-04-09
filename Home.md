@@ -46,7 +46,7 @@ The original SNPiR method utilizes GATK3 UnifiedGenotyper to identify variants i
 The following is a precision-recall plot of SNPiR and our reimplementation (SNPiR-Python) variant identification on the gold standard NA12878 dataset from Genome in a Bottle consortium (Zook et al., 2014; Zook et al., 2019). This analysis was performed leveraging GATK3 UnifiedGenotyper and benchmarking variant predictions
 </p>
 
-<img src="https://github.com/broadinstitute/SNPiR-Python/wiki/images/Precision_recall_method.png" />
+<img src="https://github.com/broadinstitute/SNPiR-Python/wiki/images/SNPiR_Precision_recall_method.png" />
 
 
 
