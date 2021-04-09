@@ -8,7 +8,7 @@ SNPiR was implemented with several updates and modifications to improve on execu
 
 ## Outline
 - [Intro](#Intro)
-- [Original SNPiR Overview](#Original SNPiR Overview)
+- [Original SNPiR Overview](#Original-SNPiR-Overview)
 - [Modifications](#Modifications)
 - [Proof](#Proof)
 - [References](#References)
